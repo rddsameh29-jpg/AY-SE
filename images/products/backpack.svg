@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="شنطة ظهر AY SE للابتوب">
+  <defs>
+    <radialGradient id="bgBag" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1b1f2b"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <linearGradient id="packBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222633"/>
+      <stop offset="100%" stop-color="#101218"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgBag)"/>
+  <ellipse cx="400" cy="510" rx="185" ry="26" fill="#000000" opacity="0.55"/>
+  <!-- Top Handle -->
+  <path d="M355 125 C355 85 445 85 445 125" fill="none" stroke="#2d3242" stroke-width="18" stroke-linecap="round"/>
+  <!-- Main Pack -->
+  <rect x="255" y="120" width="290" height="380" rx="68" fill="url(#packBody)" stroke="#353b4d" stroke-width="4"/>
+  <!-- Front Pocket -->
+  <rect x="282" y="255" width="236" height="205" rx="34" fill="#151821" stroke="#2d3343" stroke-width="3"/>
+  <!-- Gold Zipper Accent -->
+  <line x1="305" y1="286" x2="495" y2="286" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+  <rect x="475" y="286" width="12" height="24" rx="4" fill="#facc15"/>
+  <!-- Crest -->
+  <rect x="358" y="176" width="84" height="36" rx="10" fill="#0c0e13" stroke="#eab308" stroke-width="2"/>
+  <text x="400" y="200" text-anchor="middle" fill="#facc15" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">AY SE</text>
+</svg>

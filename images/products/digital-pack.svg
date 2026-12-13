@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="باقة قوالب مونتاج وصناعة المحتوى">
+  <defs>
+    <radialGradient id="bgDig" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#221e14"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e222e"/>
+      <stop offset="100%" stop-color="#101218"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgDig)"/>
+  <!-- Back layers -->
+  <rect x="210" y="125" width="380" height="270" rx="22" fill="#141720" stroke="#2d3242" stroke-width="2" transform="rotate(-5 400 260)"/>
+  <rect x="210" y="135" width="380" height="270" rx="22" fill="url(#cardGrad)" stroke="#eab308" stroke-width="3"/>
+  <!-- Play Icon -->
+  <circle cx="400" cy="245" r="52" fill="#eab308" opacity="0.16" stroke="#eab308" stroke-width="2"/>
+  <circle cx="400" cy="245" r="52" fill="none" stroke="#facc15" stroke-width="3"/>
+  <polygon points="386,222 386,268 426,245" fill="#facc15"/>
+  <!-- Timeline Bars -->
+  <rect x="255" y="330" width="160" height="14" rx="7" fill="#eab308"/>
+  <rect x="427" y="330" width="118" height="14" rx="7" fill="#38bdf8" opacity="0.7"/>
+  <rect x="255" y="356" width="230" height="12" rx="6" fill="#2e3446"/>
+  <text x="400" y="470" text-anchor="middle" fill="#facc15" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="2">CREATOR PACK</text>
+</svg>

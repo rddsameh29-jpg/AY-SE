@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عربة التسوق | AY SE</title>
+  <meta name="description" content="راجع المنتجات المضافة إلى عربة التسوق في متجر AY SE، عدل الكميات، وانتقل إلى إتمام الطلب عبر واتساب.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/firebase-sync.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <div class="loader-brand">AY SE</div>
+  </div>
+
+  <header id="site-header" class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="الصفحة الرئيسية لمتجر AY SE">
+        <img src="images/logo.png" alt="شعار AY SE" width="44" height="44" data-brand-logo>
+        <div class="brand-logo-text">
+          <span class="brand-logo-name" data-brand-name>AY <span>SE</span></span>
+          <span class="brand-logo-sub" data-owner-name>سيف سامح حسني</span>
+        </div>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+          <li><a href="products.html" class="nav-link">أقسام المنتجات</a></li>
+          <li>
+            <a href="cart.html" class="nav-link is-active" aria-current="page">
+              <span>عربة التسوق</span>
+              <span class="cart-badge is-empty" data-cart-badge>0</span>
+            </a>
+          </li>
+          <li><a href="reservation.html" class="nav-link">حجز المنتجات</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="mobile-cart-link" aria-label="عربة التسوق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge is-empty" data-cart-badge>0</span>
+        </a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <span>عربة التسوق</span>
+        </nav>
+        <h1>عربة التسوق</h1>
+        <p>يتم حفظ المنتجات في سلتك تلقائياً حتى بعد تحديث الصفحة لتتمكن من مراجعتها وإتمام الطلب في أي وقت.</p>
+      </div>
+    </section>
+
+    <section id="cart-page-root" class="section">
+      <div class="container">
+        <!-- Empty Cart State -->
+        <div id="cart-empty-state" class="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
+          <h2>عربة التسوق فارغة حالياً</h2>
+          <p>لم تقم بإضافة أي منتجات إلى السلة بعد. تصفح الأقسام واختر منتجاتك المفضلة من AY SE.</p>
+          <div class="empty-state-actions">
+            <a href="products.html" class="btn btn-primary">تصفح المنتجات</a>
+            <a href="reservation.html" class="btn btn-outline">حجز المنتجات مباشرة</a>
+          </div>
+        </div>
+
+        <!-- Cart Content -->
+        <div id="cart-content-layout" class="two-col-layout" hidden>
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>المنتجات المختارة</span>
+              <button id="clear-cart-btn" type="button" class="btn btn-danger btn-sm">تفريغ السلة</button>
+            </div>
+            <div id="cart-items-list" class="cart-items-list"></div>
+          </div>
+
+          <aside class="panel-card is-sticky" aria-label="ملخص السلة">
+            <h2 class="panel-title">ملخص الطلب</h2>
+            <div class="summary-list">
+              <div class="summary-row">
+                <span>عدد القطع</span>
+                <span id="cart-summary-count">0 قطعة</span>
+              </div>
+              <div class="summary-row">
+                <span>المجموع الفرعي</span>
+                <span id="cart-summary-subtotal">0 ج.م</span>
+              </div>
+              <div class="summary-row">
+                <span>طريقة التأكيد</span>
+                <span>مباشرة عبر واتساب</span>
+              </div>
+              <div class="summary-row total-row">
+                <span>الإجمالي</span>
+                <span id="cart-summary-total">0 ج.م</span>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <a href="checkout.html" class="btn btn-primary btn-lg btn-block">
+                <span>إتمام الطلب</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+              </a>
+              <a href="products.html" class="btn btn-outline btn-block">متابعة التسوق</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <img src="images/logo.png" alt="شعار AY SE" width="44" height="44">
+            <div class="brand-logo-text">
+              <span class="brand-logo-name">AY <span>SE</span></span>
+              <span class="brand-logo-sub">سيف سامح حسني</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            العلامة التجارية والمتجر الرسمي لصانع المحتوى ورائد الأعمال سيف سامح حسني. جميع الأسعار بالجنيه المصري (EGP).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">أقسام المنتجات</a></li>
+            <li><a href="cart.html">عربة التسوق</a></li>
+            <li><a href="reservation.html">حجز المنتجات</a></li>
+            <li><a href="checkout.html">إتمام الطلب</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">تواصل معنا</h3>
+          <ul class="footer-links">
+            <li><a href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c" target="_blank" rel="noopener noreferrer" data-whatsapp-channel>قناة الواتساب الرسمية</a></li>
+            <li><a href="#community" data-youtube-channel>قناة اليوتيوب</a></li>
+            <li><a href="reservation.html">احجز منتجك الآن</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-current-year>2026</span> AY SE — سيف سامح حسني. جميع الحقوق محفوظة.</span>
+        <span>يتم تأكيد جميع الطلبات والحجوزات عبر واتساب.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

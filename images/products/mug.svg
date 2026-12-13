@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="مج حراري AY SE ستانلس">
+  <defs>
+    <radialGradient id="bgMug" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e1b14"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <linearGradient id="mugBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111318"/>
+      <stop offset="35%" stop-color="#262a35"/>
+      <stop offset="70%" stop-color="#151820"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ca8a04"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgMug)"/>
+  <ellipse cx="400" cy="495" rx="170" ry="28" fill="#000000" opacity="0.55"/>
+  <!-- Lid -->
+  <rect x="295" y="128" width="210" height="36" rx="12" fill="#1b1f29" stroke="#3a4052" stroke-width="2"/>
+  <rect x="290" y="158" width="220" height="12" rx="6" fill="url(#goldTrim)"/>
+  <!-- Tumbler Body -->
+  <path d="M300 170 L500 170 L478 480 C476 494 464 502 450 502 L350 502 C336 502 324 494 322 480 Z" fill="url(#mugBody)" stroke="#2e3444" stroke-width="3"/>
+  <!-- Brand Emblem -->
+  <circle cx="400" cy="315" r="46" fill="none" stroke="url(#goldTrim)" stroke-width="2.5" opacity="0.9"/>
+  <text x="400" y="324" text-anchor="middle" fill="#facc15" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="2">AY SE</text>
+</svg>

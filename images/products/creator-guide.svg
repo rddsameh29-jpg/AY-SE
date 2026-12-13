@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="دليل صناعة المحتوى وبناء البراند">
+  <defs>
+    <radialGradient id="bgBook" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1f1c14"/>
+      <stop offset="100%" stop-color="#08090c"/>
+    </radialGradient>
+    <linearGradient id="bookCover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c202b"/>
+      <stop offset="100%" stop-color="#0d0f14"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgBook)"/>
+  <ellipse cx="400" cy="505" rx="190" ry="26" fill="#000000" opacity="0.55"/>
+  <!-- Book Pages Edge -->
+  <rect x="265" y="108" width="290" height="378" rx="18" fill="#cbd5e1"/>
+  <!-- Book Cover -->
+  <rect x="250" y="96" width="286" height="378" rx="18" fill="url(#bookCover)" stroke="#eab308" stroke-width="3.5"/>
+  <!-- Spine -->
+  <rect x="250" y="96" width="28" height="378" rx="10" fill="#eab308" opacity="0.9"/>
+  <!-- Emblem -->
+  <circle cx="406" cy="240" r="62" fill="none" stroke="#eab308" stroke-width="3"/>
+  <text x="406" y="249" text-anchor="middle" fill="#facc15" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="28" letter-spacing="2">AY SE</text>
+  <line x1="336" y1="340" x2="476" y2="340" stroke="#eab308" stroke-width="3" opacity="0.7"/>
+  <text x="406" y="382" text-anchor="middle" fill="#b4bccb" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="2">E-BOOK GUIDE</text>
+</svg>

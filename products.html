@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أقسام المنتجات | AY SE</title>
+  <meta name="description" content="استكشف جميع أقسام ومنتجات متجر AY SE مع البحث الفوري، الفلترة حسب القسم، والترتيب حسب السعر بالجنيه المصري.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/firebase-sync.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <div class="loader-brand">AY SE</div>
+  </div>
+
+  <header id="site-header" class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="الصفحة الرئيسية لمتجر AY SE">
+        <img src="images/logo.png" alt="شعار AY SE" width="44" height="44" data-brand-logo>
+        <div class="brand-logo-text">
+          <span class="brand-logo-name" data-brand-name>AY <span>SE</span></span>
+          <span class="brand-logo-sub" data-owner-name>سيف سامح حسني</span>
+        </div>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+          <li><a href="products.html" class="nav-link is-active" aria-current="page">أقسام المنتجات</a></li>
+          <li>
+            <a href="cart.html" class="nav-link">
+              <span>عربة التسوق</span>
+              <span class="cart-badge is-empty" data-cart-badge>0</span>
+            </a>
+          </li>
+          <li><a href="reservation.html" class="nav-link">حجز المنتجات</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="mobile-cart-link" aria-label="عربة التسوق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge is-empty" data-cart-badge>0</span>
+        </a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <span>أقسام المنتجات</span>
+        </nav>
+        <h1>أقسام المنتجات ومتجر AY SE</h1>
+        <p>اختر القسم الذي يناسبك أو استخدم البحث والترتيب للوصول إلى المنتج المطلوب بسرعة.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Categories Section -->
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">التصنيفات</span>
+            <h2 class="section-title">تصفح حسب القسم</h2>
+          </div>
+          <button id="show-all-categories-btn" type="button" class="btn btn-primary btn-sm">
+            عرض كل الأقسام
+          </button>
+        </div>
+
+        <div id="categories-grid" class="categories-grid"></div>
+
+        <!-- Search & Filter Controls -->
+        <div id="catalog-controls-anchor" class="catalog-controls" role="region" aria-label="أدوات البحث والفلترة">
+          <div class="control-group control-search">
+            <label for="catalog-search" class="control-label">ابحث عن منتج</label>
+            <div class="input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input id="catalog-search" type="search" class="form-control" placeholder="اكتب اسم المنتج أو الوصف...">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="catalog-category-filter" class="control-label">فلترة حسب القسم</label>
+            <select id="catalog-category-filter" class="form-control">
+              <option value="all">جميع الأقسام</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="catalog-sort" class="control-label">الترتيب حسب السعر</label>
+            <select id="catalog-sort" class="form-control">
+              <option value="default">الترتيب الافتراضي</option>
+              <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+              <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="catalog-active-label">القسم الحالي: جميع الأقسام</span>
+          <span id="catalog-results-count">عدد المنتجات المعروضة: 0</span>
+        </div>
+
+        <div id="catalog-products-grid" class="products-grid" aria-live="polite"></div>
+
+        <div id="catalog-empty-state" class="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3>لا توجد منتجات مطابقة لبحثك</h3>
+          <p>جرب كتابة كلمة بحث أخرى أو إعادة ضبط الفلاتر لعرض جميع منتجات المتجر.</p>
+          <div class="empty-state-actions">
+            <button id="catalog-reset-btn" type="button" class="btn btn-primary">عرض جميع المنتجات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <img src="images/logo.png" alt="شعار AY SE" width="44" height="44">
+            <div class="brand-logo-text">
+              <span class="brand-logo-name">AY <span>SE</span></span>
+              <span class="brand-logo-sub">سيف سامح حسني</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            العلامة التجارية والمتجر الرسمي لصانع المحتوى ورائد الأعمال سيف سامح حسني. جميع الأسعار بالجنيه المصري (EGP).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="products.html">أقسام المنتجات</a></li>
+            <li><a href="cart.html">عربة التسوق</a></li>
+            <li><a href="reservation.html">حجز المنتجات</a></li>
+            <li><a href="checkout.html">إتمام الطلب</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">تواصل معنا</h3>
+          <ul class="footer-links">
+            <li><a href="https://whatsapp.com/channel/0029Vb8HRwL8aKvRzignTx0c" target="_blank" rel="noopener noreferrer" data-whatsapp-channel>قناة الواتساب الرسمية</a></li>
+            <li><a href="#community" data-youtube-channel>قناة اليوتيوب</a></li>
+            <li><a href="reservation.html">احجز منتجك الآن</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-current-year>2026</span> AY SE — سيف سامح حسني. جميع الحقوق محفوظة.</span>
+        <span>يتم تأكيد جميع الطلبات والحجوزات عبر واتساب.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

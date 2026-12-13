@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="إضاءة RGB مكتبية مدمجة">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1d2230"/>
+      <stop offset="100%" stop-color="#090a0e"/>
+    </radialGradient>
+    <linearGradient id="rgbGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2e3342"/>
+      <stop offset="100%" stop-color="#14171f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="240" rx="220" ry="150" fill="url(#rgbGlow)" opacity="0.16"/>
+  <!-- Tripod -->
+  <path d="M400 355 L400 440 M400 435 L310 520 M400 435 L490 520 M400 435 L400 535" stroke="#2c3140" stroke-width="14" stroke-linecap="round"/>
+  <rect x="386" y="348" width="28" height="32" rx="6" fill="#eab308"/>
+  <!-- Panel Frame -->
+  <rect x="240" y="130" width="320" height="220" rx="22" fill="url(#metal)" stroke="#3f4658" stroke-width="4"/>
+  <rect x="260" y="150" width="280" height="180" rx="14" fill="url(#rgbGlow)" opacity="0.9"/>
+  <rect x="272" y="162" width="256" height="156" rx="10" fill="#ffffff" opacity="0.18"/>
+  <circle cx="400" cy="435" r="14" fill="#181b24" stroke="#eab308" stroke-width="3"/>
+</svg>
