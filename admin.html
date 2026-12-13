@@ -17,7 +17,23 @@
   <script src="js/main.js" defer></script>
   <script src="js/admin.js" defer></script>
 </head>
-<body>
+<body>import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "./firebaseConfig"; // ملف تهيئة الـ SDK الخاص بك
+
+// الإشارة إلى مستند الإعدادات المشتركة
+const configRef = doc(db, "settings", "global_config");
+
+// الاستماع للتغييرات بشكل فوري ومستمر
+const unsubscribe = onSnapshot(configRef, (docSnap) => {
+  if (docSnap.exists()) {
+    const data = docSnap.data();
+    console.log("وصل تحديث جديد:", data);
+    
+    // تحديث الواجهة أو الكود البرمجي هنا تلقائياً بالبيانات الجديدة
+    document.getElementById("dynamic-content").innerText = data.codeText;
+  }
+});
+
   <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
   <div id="page-loader" class="page-loader" aria-hidden="true">
